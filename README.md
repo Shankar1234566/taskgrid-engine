@@ -1,66 +1,22 @@
-﻿# TaskGrid Engine
+# TaskGrid Engine
 
-**A Lightweight DAG-Based Task Scheduling Engine with Topological Sorting and Cycle Detection.**
+A dependency-free JavaScript DAG scheduler for deterministic task planning and sequential execution.
 
-TaskGrid Engine is a JavaScript-based scheduling engine designed to manage task dependencies using Directed Acyclic Graphs (DAGs).
+## Features
+- Dependency validation and deterministic topological ordering.
+- Missing-dependency and cycle detection.
+- Safe task removal checks.
+- Sequential asynchronous handler execution.
+- Immutable snapshots of prior task results.
+- Lifecycle hooks and configurable error collection/stop behavior.
 
-It focuses on dependency resolution, execution ordering, graph validation, and scheduling correctness.
+## Requirements
+Node.js 18 or newer.
 
-## ✨ Features
-
-- **DAG-Based Scheduling:** Represent tasks and their dependencies using directed graphs.
-- **Topological Sorting:** Determine valid task execution orders.
-- **Cycle Detection:** Identify invalid cyclic dependencies.
-- **Dependency Resolution:** Manage relationships between dependent tasks.
-- **Unit Testing:** Validate core scheduling functionality.
-- **Lightweight Implementation:** Focused JavaScript scheduling engine.
-
-## 🛠️ Technology Stack
-
-- JavaScript
-- Node.js
-- Graph Algorithms
-- Directed Acyclic Graphs (DAG)
-- Node.js Test Runner
-
-## 🏗️ Core Engineering Concepts
-
-- Graph traversal
-- Topological sorting
-- Dependency management
-- Cycle detection
-- Scheduling algorithms
-- Automated testing
-
-## 🚀 Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/Shankar1234566/taskgrid-engine.git
-cd taskgrid-engine
+## Development
+```powershell
+npm test
 ```
 
-Run the test suite:
-
-```bash
-node --test
-```
-
-## 🧪 Testing
-
-The project includes unit tests for validating core scheduling functionality.
-
-## 🎯 Project Objective
-
-To demonstrate algorithmic problem-solving and practical JavaScript engineering through dependency-aware task scheduling and graph-based execution planning.
-
-## 👨‍💻 Author
-
-**Dasari Bhavani Shankar**
-
-- GitHub: https://github.com/Shankar1234566
-
----
-
-*Built with a focus on graph algorithms, scheduling logic, and reliable dependency resolution.*
+## Scope
+The current runner is sequential by design. It does not claim parallel execution, durable queues, distributed workers, or exactly-once delivery. Those require explicit concurrency and persistence designs.
