@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "name": "bad-export",
+  "tasks": [
+    { "id": "ghost", "handler": "./handlers.mjs#doesNotExist" }
+  ]
+}

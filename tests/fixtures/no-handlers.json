@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "name": "partially-handled",
+  "tasks": [
+    { "id": "solo" },
+    { "id": "with-handler", "handler": "./handlers.mjs#build" }
+  ]
+}

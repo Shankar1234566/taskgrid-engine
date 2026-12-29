@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "pipeline",
+  "defaults": {
+    "concurrency": 2
+  },
+  "tasks": [
+    { "id": "build", "handler": "./handlers.mjs#build" },
+    { "id": "lint", "handler": "./handlers.mjs#lint" },
+    { "id": "test", "deps": ["build"], "handler": "./handlers.mjs#test" },
+    { "id": "pack", "deps": ["test", "lint"], "handler": "./handlers.mjs#pack" }
+  ]
+}

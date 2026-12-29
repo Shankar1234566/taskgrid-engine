@@ -1,1 +1,51 @@
-﻿{"name": "taskgrid-engine", "version": "1.0.0", "type": "module", "scripts": { "test": "node --test" }}
+﻿{
+  "name": "taskgrid-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency dependency-aware task runner for Node.js: DAG scheduling with concurrency, retries, timeouts, cancellation, lifecycle hooks, JSON pipeline configs and a CLI.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./config": "./src/config.js",
+    "./cli": "./src/cli.js"
+  },
+  "bin": {
+    "taskgrid": "./bin/taskgrid.js"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "lint:src": "node --check src/index.js && node --check bin/taskgrid.js",
+    "check": "npm run lint:src && npm test"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "keywords": [
+    "task-runner",
+    "dag",
+    "workflow",
+    "scheduler",
+    "concurrency",
+    "pipeline",
+    "dependency-graph",
+    "cli",
+    "zero-dependency"
+  ],
+  "author": "Dasari Bhavani Shankar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shankar1234566/taskgrid-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Shankar1234566/taskgrid-engine/issues"
+  },
+  "homepage": "https://github.com/Shankar1234566/taskgrid-engine#readme"
+}

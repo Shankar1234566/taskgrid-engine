@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "name": "failing",
+  "tasks": [
+    { "id": "boom", "handler": "./handlers.mjs#boom" },
+    { "id": "after", "deps": ["boom"], "handler": "./handlers.mjs#build" }
+  ]
+}

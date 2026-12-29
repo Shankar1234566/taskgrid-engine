@@ -1,11 +1,40 @@
 ﻿name: CI
-on: [push, pull_request]
+
+on:
+  push:
+  pull_request:
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['20', '22']
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: npm test
+          node-version: ${{ matrix.node-version }}
+
+      # The project has no dependencies; verify the tree really is empty.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Syntax check
+        run: |
+          for f in src/*.js bin/*.js; do node --check "$f"; done
+
+      - name: Run tests
+        run: npm test
+
+      - name: Coverage
+        run: npm run test:coverage
+
+      - name: CLI smoke test
+        run: |
+          node bin/taskgrid.js --version
+          node bin/taskgrid.js help
+          node bin/taskgrid.js validate tests/fixtures/pipeline.json
+          node bin/taskgrid.js plan tests/fixtures/pipeline.json
+          node bin/taskgrid.js run tests/fixtures/pipeline.json

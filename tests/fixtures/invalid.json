@@ -1,0 +1,12 @@
+{
+  "version": 99,
+  "extra": true,
+  "defaults": {
+    "concurrency": 0
+  },
+  "tasks": [
+    { "id": "a", "handler": "./handlers.mjs#build", "typo": true },
+    { "id": "a", "deps": ["ghost"] },
+    { "id": "", "deps": [] }
+  ]
+}
